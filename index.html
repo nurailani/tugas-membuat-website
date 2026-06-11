@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Indonesia Premium</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* TOP BAR */
+#topbar{background:#1a3a2a;color:#c9dfc9;font-size:13px;padding:8px 0;letter-spacing:.3px}
+#topbar a{color:#8fc98f;text-decoration:none}
+#topbar a:hover{color:#fff}
+
+/* NAVBAR */
+.navbar{background:rgba(10,28,20,.92)!important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07);padding:14px 0;transition:all .3s}
+.navbar.scrolled{padding:10px 0;background:rgba(10,28,20,.98)!important}
+.navbar-brand{font-family:'Playfair Display',serif;font-size:1.45rem;letter-spacing:.5px;color:#fff!important}
+.navbar-brand span{color:#6dba7a}
+.nav-link{font-size:.87rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.75)!important;padding:6px 16px!important;position:relative;cursor:pointer}
+.nav-link::after{content:'';position:absolute;bottom:0;left:16px;right:16px;height:1.5px;background:#6dba7a;transform:scaleX(0);transition:.25s}
+.nav-link:hover{color:#fff!important}
+.nav-link:hover::after{transform:scaleX(1)}
+.btn-nav{background:#6dba7a;color:#fff!important;border-radius:50px;padding:6px 20px!important;font-size:.82rem;letter-spacing:.8px;text-transform:uppercase;transition:.25s}
+.btn-nav:hover{background:#52a562!important}
+
+/* HERO */
+#hero{position:relative}
+.slide-item{height:100vh;position:relative;overflow:hidden;display:none}
+.slide-item.active{display:block}
+.slide-img{width:100%;height:100%;object-fit:cover;filter:brightness(.45);transform:scale(1.05);transition:transform 8s ease}
+.slide-item.active .slide-img{transform:scale(1)}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.6) 40%,transparent)}
+.slide-content{position:absolute;bottom:0;left:0;right:0;top:0;display:flex;align-items:center}
+.slide-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#6dba7a;margin-bottom:16px}
+.slide-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:20px}
+.slide-sub{font-size:1.05rem;color:rgba(255,255,255,.75);font-weight:300;max-width:480px;line-height:1.7;margin-bottom:32px}
+.btn-hero{display:inline-block;background:#6dba7a;color:#fff;text-decoration:none;padding:14px 36px;border-radius:50px;font-size:.9rem;font-weight:600;letter-spacing:.8px;transition:.25s;border:2px solid transparent;cursor:pointer}
+.btn-hero:hover{background:transparent;border-color:#6dba7a;color:#6dba7a}
+.btn-hero-ghost{display:inline-block;background:transparent;color:#fff;text-decoration:none;padding:14px 36px;border-radius:50px;font-size:.9rem;font-weight:600;letter-spacing:.8px;border:2px solid rgba(255,255,255,.4);transition:.25s;margin-left:12px;cursor:pointer}
+.btn-hero-ghost:hover{border-color:#fff;color:#fff}
+.slider-arrows{position:absolute;bottom:48px;right:5%;z-index:20;display:flex;gap:12px}
+.sarrow{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.25s;backdrop-filter:blur(6px)}
+.sarrow:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.slider-dots{position:absolute;bottom:56px;left:5%;z-index:20;display:flex;gap:8px;align-items:center}
+.sdot{width:28px;height:3px;background:rgba(255,255,255,.35);border-radius:2px;cursor:pointer;transition:.35s}
+.sdot.active{background:#6dba7a;width:48px}
+.slide-counter{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);z-index:20;font-size:.8rem;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.5)}
+.slide-number{position:absolute;top:50%;right:5%;transform:translateY(-50%);z-index:20;writing-mode:vertical-rl;font-family:'Playfair Display',serif;font-size:5rem;font-weight:700;color:rgba(255,255,255,.06);pointer-events:none;letter-spacing:-6px}
+
+/* COMMON */
+.section-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:#6dba7a;margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:#1a2e1a;line-height:1.2;margin-bottom:18px}
+.section-lead{font-size:1.05rem;color:#556655;line-height:1.75;font-weight:300}
+
+/* FEATURES STRIP */
+#features{padding:70px 0;background:#1a3a2a}
+.feat-item{text-align:center;padding:0 20px}
+.feat-icon{font-size:2rem;margin-bottom:14px;display:block}
+.feat-title{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;margin-bottom:6px}
+.feat-sub{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* DESTINATIONS */
+#dest{padding:100px 0 80px;background:#f9fbf7}
+.dest-card{border:none;border-radius:20px;overflow:hidden;box-shadow:0 4px 30px rgba(0,50,20,.08);transition:.35s;cursor:pointer}
+.dest-card:hover{transform:translateY(-10px);box-shadow:0 16px 50px rgba(0,50,20,.15)}
+.dest-card img{height:280px;width:100%;object-fit:cover;transition:.45s}
+.dest-card:hover img{transform:scale(1.08)}
+.dest-card .card-body{padding:22px 24px 26px;background:#fff}
+.dest-badge{display:inline-block;background:#e8f4e9;color:#3a7a42;font-size:.73rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:50px;margin-bottom:10px}
+.dest-card h4{font-family:'Playfair Display',serif;font-size:1.35rem;color:#1a2e1a;margin-bottom:6px}
+.dest-card p{font-size:.9rem;color:#6b7c6b;line-height:1.65;margin-bottom:14px}
+.dest-link{font-size:.82rem;font-weight:700;color:#6dba7a;text-decoration:none;letter-spacing:.8px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;transition:.2s;cursor:pointer}
+.dest-link:hover{color:#3a8a42;gap:10px}
+
+/* COUNTER SECTIONS */
+.counter-section{padding:90px 0}
+.counter-section.dark{background:#0f1e14;color:#fff}
+.counter-section.light{background:#fff}
+.counter-img{width:100%;height:480px;object-fit:cover;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.15)}
+.counter-img.accent-border{outline:6px solid #6dba7a;outline-offset:12px}
+.stat-box{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.stat-box:last-child{border-bottom:none}
+.stat-number{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:#6dba7a;line-height:1;margin-bottom:4px}
+.stat-label{font-size:.82rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.stat-desc{font-size:.9rem;color:rgba(255,255,255,.55);font-weight:300;margin-top:4px;line-height:1.55}
+.stat-box.light .stat-number{color:#3a7a42}
+.stat-box.light .stat-label{color:#9aaa9a}
+.stat-box.light .stat-desc{color:#6b7c6b}
+.stat-box.light{border-bottom-color:rgba(0,0,0,.07)}
+
+/* FOOTER */
+footer{background:#0a1810;color:rgba(255,255,255,.65)}
+.footer-top{padding:72px 0 48px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;margin-bottom:14px}
+.footer-brand span{color:#6dba7a}
+.footer-about{font-size:.88rem;line-height:1.8;max-width:300px;color:rgba(255,255,255,.5)}
+.footer-heading{font-size:.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#6dba7a;margin-bottom:20px}
+.footer-links{list-style:none;padding:0}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:.88rem;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.footer-links a:hover{color:#6dba7a}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.social-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.9rem;text-decoration:none;transition:.2s}
+.social-btn:hover{border-color:#6dba7a;color:#6dba7a;background:rgba(109,186,122,.1)}
+.footer-bottom{padding:20px 0;font-size:.8rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none}
+.footer-bottom a:hover{color:#6dba7a}
+
+/* BACK TO TOP */
+#backTop{position:fixed;right:24px;bottom:24px;display:none;z-index:999;width:44px;height:44px;border-radius:50%;background:#6dba7a;border:none;color:#fff;font-size:1.1rem;cursor:pointer;transition:.25s;box-shadow:0 4px 20px rgba(109,186,122,.4)}
+#backTop:hover{background:#52a562;transform:translateY(-3px)}
+
+/* WA FLOAT */
+#waFloat{position:fixed;left:24px;bottom:24px;z-index:999;display:flex;align-items:center;gap:10px;text-decoration:none}
+#waFloat .wa-bubble{background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:.25s}
+#waFloat .wa-bubble:hover{transform:scale(1.1)}
+#waFloat .wa-label{background:#25d366;color:#fff;padding:7px 14px;border-radius:50px;font-size:.82rem;font-weight:600;opacity:0;transform:translateX(-8px);transition:.3s;white-space:nowrap}
+#waFloat:hover .wa-label{opacity:1;transform:translateX(0)}
+
+/* MODAL DESTINATION */
+.dest-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1050;align-items:center;justify-content:center;padding:20px}
+.dest-modal-overlay.show{display:flex}
+.dest-modal-box{background:#fff;border-radius:20px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.dest-modal-img{width:100%;height:300px;object-fit:cover;border-radius:20px 20px 0 0}
+.dest-modal-body{padding:32px}
+.dest-modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:none;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:.2s}
+.dest-modal-close:hover{background:rgba(0,0,0,.8)}
+.highlight-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.highlight-list li{background:#e8f4e9;color:#3a7a42;padding:6px 14px;border-radius:50px;font-size:.83rem;font-weight:600}
+.modal-wa-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 28px;border-radius:50px;font-weight:600;font-size:.92rem;text-decoration:none;transition:.2s;margin-top:8px}
+.modal-wa-btn:hover{background:#1da851;color:#fff}
+.modal-ig-btn{display:inline-flex;align-items:center;gap:8px;background:#e1306c;color:#fff;padding:12px 28px;border-radius:50px;font-weight:600;font-size:.92rem;text-decoration:none;transition:.2s;margin-top:8px;margin-left:10px}
+.modal-ig-btn:hover{background:#c13584;color:#fff}
+
+/* PESAN MODAL */
+.pesan-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1060;align-items:center;justify-content:center;padding:20px}
+.pesan-overlay.show{display:flex}
+.pesan-box{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .3s ease;padding:40px}
+.pesan-box h3{font-family:'Playfair Display',serif;color:#1a2e1a;font-size:1.6rem;margin-bottom:6px}
+.pesan-box label{font-size:.85rem;font-weight:600;color:#3a5a3a;margin-bottom:4px;display:block}
+.pesan-box input,.pesan-box select,.pesan-box textarea{width:100%;border:1.5px solid #d4e8d4;border-radius:10px;padding:10px 14px;font-size:.9rem;color:#1a2e1a;outline:none;margin-bottom:14px;font-family:'Inter',sans-serif;transition:.2s}
+.pesan-box input:focus,.pesan-box select:focus,.pesan-box textarea:focus{border-color:#6dba7a;box-shadow:0 0 0 3px rgba(109,186,122,.15)}
+.pesan-submit{width:100%;background:#6dba7a;color:#fff;border:none;border-radius:50px;padding:13px;font-size:.95rem;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:.2s;margin-top:4px}
+.pesan-submit:hover{background:#3a7a42}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* MODAL TABS */
+.modal-tab{flex:1;padding:13px 8px;font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border:none;background:transparent;color:#9aaa9a;cursor:pointer;transition:.2s;position:relative;border-bottom:2px solid transparent;margin-bottom:-2px}
+.modal-tab:hover{color:#3a7a42}
+.modal-tab.active{color:#3a7a42;border-bottom-color:#6dba7a;background:#f9fbf7}
+
+/* ITINERARY STEPS */
+.itin-day{margin-bottom:20px}
+.itin-day-header{background:#1a3a2a;color:#fff;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:700;font-size:.88rem;letter-spacing:.5px}
+.itin-step{display:flex;gap:14px;padding:12px 16px;border-left:2px solid #e8f4e9;margin-left:16px;position:relative;cursor:pointer;transition:.15s;border-radius:0 8px 8px 0}
+.itin-step:hover{background:#f9fbf7}
+.itin-step::before{content:'';position:absolute;left:-6px;top:16px;width:10px;height:10px;border-radius:50%;background:#6dba7a;border:2px solid #fff;box-shadow:0 0 0 2px #6dba7a}
+.itin-time{font-size:.75rem;font-weight:700;color:#6dba7a;white-space:nowrap;min-width:52px;padding-top:2px}
+.itin-text{font-size:.88rem;color:#3a5a3a;line-height:1.55}
+.itin-text strong{color:#1a2e1a;display:block;margin-bottom:2px}
+.itin-step.expanded{background:#f0f8f1}
+
+/* TIPS CARDS */
+.tip-card{background:#f9fbf7;border-left:3px solid #6dba7a;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px}
+.tip-card strong{color:#1a2e1a;font-size:.88rem;display:block;margin-bottom:3px}
+.tip-card p{font-size:.83rem;color:#556655;margin:0;line-height:1.55}
+
+/* HIGHLIGHT DETAIL */
+.hl-detail{background:#f0f8f1;border-radius:10px;padding:14px 16px;margin-top:8px;animation:fadeSlide .25s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NL INPUT FOCUS */
+#nlNama:focus,#nlEmail:focus{border-color:#6dba7a!important;box-shadow:0 0 0 3px rgba(109,186,122,.2)}
+
+</style>
+</head>
+<body>
+
+<!-- WA FLOATING BUTTON -->
+<a id="waFloat" href="https://wa.me/6282346250012?text=Halo%20Explore%20Indonesia!%20Saya%20ingin%20tahu%20lebih%20lanjut%20tentang%20paket%20wisata." target="_blank" rel="noopener">
+  <span class="wa-label">Chat WhatsApp</span>
+  <span class="wa-bubble">💬</span>
+</a>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex gap-4">
+      <a href="https://wa.me/6282346250012" target="_blank"> 0823-4625-0012</a>
+      <a href="https://instagram.com/s.lisaaa__" target="_blank"> @s.lisaaa__</a>
+    </div>
+    <div class="d-flex gap-3">
+      <span>🕒 Senin – Sabtu, 09:00 – 18:00 WIB</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#hero"> Explore <span>Indonesia</span></a>
+    <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#hero" onclick="closeNav()">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#dest" onclick="closeNav()">Destinasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" onclick="closeNav()">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://wa.me/6282346250012?text=Halo!%20Saya%20butuh%20informasi%20lebih%20lanjut." target="_blank" onclick="closeNav()">Kontak</a></li>
+      </ul>
+      <a href="#" class="nav-link btn-nav ms-2" onclick="openPesan(event)">Pesan Perjalanan</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section id="hero">
+  <div class="slide-item active" data-slide="0">
+    <img class="slide-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1920" alt="Bali">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="container">
+        <div class="col-lg-7 ps-2">
+          <p class="slide-eyebrow fade-up visible">Destinasi Terpopuler</p>
+          <h1 class="slide-title fade-up visible">Surga Tersembunyi<br>di Pulau Dewata</h1>
+          <p class="slide-sub fade-up visible">Temukan kedamaian di antara sawah berundak, pura kuno, dan pantai tropis yang memukau hati.</p>
+          <div class="d-flex flex-wrap gap-2 fade-up visible">
+            <a href="#" class="btn-hero" onclick="openDest('bali');return false;">Jelajahi Bali</a>
+            <a href="https://instagram.com/s.lisaaa__" target="_blank" class="btn-hero-ghost">Lihat di Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number">01</div>
+  </div>
+
+  <div class="slide-item" data-slide="1">
+    <img class="slide-img" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1920" alt="Raja Ampat">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="container">
+        <div class="col-lg-7 ps-2">
+          <p class="slide-eyebrow">Keajaiban Bahari</p>
+          <h1 class="slide-title">Raja Ampat,<br>Permata Papua</h1>
+          <p class="slide-sub">Menyelam ke dalam lautan biru jernih dan saksikan keanekaragaman hayati laut terkaya di dunia.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" class="btn-hero" onclick="openDest('raja');return false;">Jelajahi Raja Ampat</a>
+            <a href="https://instagram.com/s.lisaaa__" target="_blank" class="btn-hero-ghost">Lihat di Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number">02</div>
+  </div>
+
+  <div class="slide-item" data-slide="2">
+    <img class="slide-img" src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?q=80&w=1920" alt="Komodo">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="container">
+        <div class="col-lg-7 ps-2">
+          <p class="slide-eyebrow">Warisan Dunia UNESCO</p>
+          <h1 class="slide-title">Komodo,<br>Naga Terakhir Bumi</h1>
+          <p class="slide-sub">Berpetualang di tanah para komodo dan nikmati indahnya pemandangan Pulau Padar yang memesona.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#" class="btn-hero" onclick="openDest('komodo');return false;">Jelajahi Komodo</a>
+            <a href="https://instagram.com/s.lisaaa__" target="_blank" class="btn-hero-ghost">Lihat di Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number">03</div>
+  </div>
+
+  <div class="slider-dots" id="sliderDots">
+    <div class="sdot active" data-target="0"></div>
+    <div class="sdot" data-target="1"></div>
+    <div class="sdot" data-target="2"></div>
+  </div>
+  <div class="slide-counter" id="slideCounter">01 / 03</div>
+  <div class="slider-arrows">
+    <button class="sarrow" id="prevSlide">&#8592;</button>
+    <button class="sarrow" id="nextSlide">&#8594;</button>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section id="features">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="feat-item">
+          
+
+            <span class="feat-icon">🗺️</span>
+          <p class="feat-title">17.000+ Pulau</p>
+          <p class="feat-sub">Ribuan destinasi yang menunggu untuk dijelajahi</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feat-item">
+          <span class="feat-icon">🌊</span>
+          <p class="feat-title">Laut Terkaya</p>
+          <p class="feat-sub">Keanekaragaman hayati laut nomor satu di dunia</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feat-item">
+          <span class="feat-icon">🏛️</span>
+          <p class="feat-title">1.300+ Budaya</p>
+          <p class="feat-sub">Suku dan tradisi yang hidup dan terjaga</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feat-item">
+          <span class="feat-icon">🌋</span>
+          <p class="feat-title">Alam Dramatis</p>
+          <p class="feat-sub">Gunung berapi, hutan tropis, dan pantai eksotis</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="dest" style="padding:100px 0 80px;background:#f9fbf7">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-eyebrow">Destinasi Pilihan</p>
+      <h2 class="section-title" style="color:#1a2e1a">Surga yang Menanti Anda</h2>
+      <p class="section-lead mx-auto" style="max-width:520px">Dari ujung barat Sabang hingga timur Merauke, Indonesia menyimpan keajaiban alam dan budaya yang tak tertandingi.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="dest-card card" onclick="openDest('bali')">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1573790387438-4da905039392?q=80&w=800" alt="Bali">
+          </div>
+          <div class="card-body">
+            <span class="dest-badge"> Budaya & Pantai</span>
+            <h4>Bali</h4>
+            <p>Pulau Dewata yang memadukan pantai indah, sawah berundak, pura megah, dan seni budaya yang hidup setiap harinya.</p>
+            <span class="dest-link">Jelajahi →</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up" style="transition-delay:.1s">
+        <div class="dest-card card" onclick="openDest('raja')">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=800" alt="Raja Ampat">
+          </div>
+          <div class="card-body">
+            <span class="dest-badge"> Bawah Laut</span>
+            <h4>Raja Ampat</h4>
+            <p>Surga menyelam di Papua Barat dengan keindahan terumbu karang, ikan berwarna-warni, dan pulau-pulau kapur yang dramatis.</p>
+            <span class="dest-link">Jelajahi →</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up" style="transition-delay:.2s">
+        <div class="dest-card card" onclick="openDest('bromo')">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200" alt="Bromo">
+          </div>
+          <div class="card-body">
+            <span class="dest-badge"> Petualangan</span>
+            <h4>Gunung Bromo</h4>
+            <p>Saksikan matahari terbit paling ikonik di Indonesia dari puncak kaldera Bromo, dikelilingi lautan pasir yang tak terlupakan.</p>
+            <span class="dest-link">Jelajahi →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER SECTION 1 -->
+<section id="about" class="counter-section dark">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 fade-up">
+        <p class="section-eyebrow">Mengapa Indonesia</p>
+        <h2 class="section-title" style="color:#fff">Kekayaan yang Tak<br>Ternilai Harganya</h2>
+        <p class="section-lead" style="color:rgba(255,255,255,.55);max-width:440px;margin-bottom:40px">Indonesia bukan sekadar negara. Ini adalah semesta tersendiri — dengan biodiversitas, budaya, dan panorama alam yang tak ditemukan di tempat lain.</p>
+        <div class="row">
+          <div class="col-6"><div class="stat-box"><div class="stat-number">17.000+</div><div class="stat-label">Pulau</div><div class="stat-desc">Terbentang dari Sabang sampai Merauke</div></div></div>
+          <div class="col-6"><div class="stat-box"><div class="stat-number">1.300+</div><div class="stat-label">Suku Bangsa</div><div class="stat-desc">Keanekaragaman budaya terbesar di dunia</div></div></div>
+          <div class="col-6"><div class="stat-box"><div class="stat-number">300+</div><div class="stat-label">Destinasi Wisata</div><div class="stat-desc">Tersebar di seluruh Nusantara</div></div></div>
+          <div class="col-6"><div class="stat-box"><div class="stat-number">6</div><div class="stat-label">Situs UNESCO</div><div class="stat-desc">Warisan dunia yang dijaga dan dilestarikan</div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up" style="transition-delay:.2s">
+        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=800" alt="Indonesia" class="counter-img accent-border">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER SECTION 2 -->
+<section class="counter-section light">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 fade-up order-2 order-lg-1" style="transition-delay:.2s">
+        <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800" alt="Perjalanan" class="counter-img">
+      </div>
+      <div class="col-lg-6 fade-up order-1 order-lg-2">
+        <p class="section-eyebrow">Rencanakan Bersama Kami</p>
+        <h2 class="section-title">Perjalanan Impian,<br>Kami yang Wujudkan</h2>
+        <p class="section-lead" style="max-width:440px;margin-bottom:40px">Dengan pengalaman lebih dari satu dekade, tim kami merancang setiap perjalanan dengan penuh dedikasi — dari itinerari hingga akomodasi terbaik.</p>
+        <div class="row">
+          <div class="col-6"><div class="stat-box light"><div class="stat-number">12+</div><div class="stat-label">Tahun Pengalaman</div><div class="stat-desc">Melayani wisatawan lokal dan mancanegara</div></div></div>
+          <div class="col-6"><div class="stat-box light"><div class="stat-number">50K+</div><div class="stat-label">Wisatawan Puas</div><div class="stat-desc">Kepercayaan yang terus kami jaga</div></div></div>
+          <div class="col-6"><div class="stat-box light"><div class="stat-number">98%</div><div class="stat-label">Rating Kepuasan</div><div class="stat-desc">Berdasarkan ulasan pelanggan nyata</div></div></div>
+          <div class="col-6"><div class="stat-box light"><div class="stat-number">24/7</div><div class="stat-label">Dukungan Perjalanan</div><div class="stat-desc">Tim siaga kapan saja Anda butuhkan</div></div></div>
+        </div>
+        <a href="#" onclick="openPesan(event)" class="btn-hero" style="margin-top:32px;display:inline-block;background:#3a7a42">Mulai Rencanakan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand"> Explore <span>Indonesia</span></div>
+          <p class="footer-about">Mitra perjalanan terpercaya Anda untuk menjelajahi keindahan Nusantara yang tak tertandingi. Setiap perjalanan adalah cerita yang menunggu untuk ditulis.</p>
+          <div class="footer-social mt-3">
+            <a href="https://instagram.com/s.lisaaa__" target="_blank" rel="noopener" class="social-btn" title="Instagram @s.lisaaa__">📸</a>
+            <a href="https://wa.me/6282346250012" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">💬</a>
+            <a href="https://www.tiktok.com" target="_blank" class="social-btn" title="TikTok">🎵</a>
+            <a href="https://www.youtube.com" target="_blank" class="social-btn" title="YouTube">▶️</a>
+          </div>
+          <p style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:10px">Instagram: <a href="https://instagram.com/s.lisaaa__" target="_blank" style="color:#6dba7a;text-decoration:none">@s.lisaaa__</a></p>
+          <p style="font-size:.78rem;color:rgba(255,255,255,.3)">WhatsApp: <a href="https://wa.me/6282346250012" target="_blank" style="color:#6dba7a;text-decoration:none">0823-4625-0012</a></p>
+        </div>
+        <div class="col-sm-6 col-lg-2 offset-lg-1">
+          <p class="footer-heading">Destinasi</p>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openDest('bali');return false;">Bali</a></li>
+            <li><a href="#" onclick="openDest('raja');return false;">Raja Ampat</a></li>
+            <li><a href="#" onclick="openDest('komodo');return false;">Labuan Bajo</a></li>
+            <li><a href="#" onclick="openDest('lombok');return false;">Lombok</a></li>
+            <li><a href="#" onclick="openDest('jogja');return false;">Yogyakarta</a></li>
+            <li><a href="#" onclick="openDest('toba');return false;">Danau Toba</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <p class="footer-heading">Layanan</p>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openPesan(event)">Paket Wisata</a></li>
+            <li><a href="#" onclick="openPesan(event)">Tur Budaya</a></li>
+            <li><a href="#" onclick="openPesan(event)">Wisata Bahari</a></li>
+            <li><a href="#" onclick="openPesan(event)">Ekowisata</a></li>
+            <li><a href="#" onclick="openPesan(event)">Honeymoon</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <p class="footer-heading">Kontak</p>
+          <ul class="footer-links">
+            <li>📍 Jl. Merdeka No. 88, Jakarta</li>
+            <li><a href="https://wa.me/6282346250012" target="_blank"> 0823-4625-0012</a></li>
+            <li><a href="https://instagram.com/s.lisaaa__" target="_blank"> @s.lisaaa__</a></li>
+            <li style="margin-top:18px">
+              <p class="footer-heading">Newsletter</p>
+              <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:10px;line-height:1.5">Dapatkan inspirasi destinasi, promo eksklusif & tips perjalanan langsung di inbox Anda.</p>
+              <div id="nlForm">
+                <input type="text" id="nlNama" placeholder="Nama Anda" style="width:100%;padding:9px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#fff;font-size:.83rem;outline:none;margin-bottom:8px;transition:.2s">
+                <div class="d-flex gap-2">
+                  <input type="email" id="nlEmail" placeholder="Email Anda" style="flex:1;padding:9px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#fff;font-size:.83rem;outline:none;transition:.2s">
+                  <button onclick="daftarNewsletter()" id="nlBtn" style="padding:9px 18px;border-radius:50px;background:#6dba7a;border:none;color:#fff;font-size:.83rem;cursor:pointer;white-space:nowrap;transition:.2s;font-weight:600">Daftar</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:rgba(255,255,255,.4);cursor:pointer;font-weight:400">
+                    <input type="checkbox" id="nlPromo" style="accent-color:#6dba7a"> Promo &amp; Diskon
+                  </label>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:rgba(255,255,255,.4);cursor:pointer;font-weight:400">
+                    <input type="checkbox" id="nlTips" style="accent-color:#6dba7a"> Tips Perjalanan
+                  </label>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:rgba(255,255,255,.4);cursor:pointer;font-weight:400">
+                    <input type="checkbox" id="nlDestBaru" style="accent-color:#6dba7a"> Destinasi Baru
+                  </label>
+                </div>
+                <div id="nlError" style="color:#ff8a80;font-size:.78rem;margin-top:6px;display:none"></div>
+              </div>
+              <div id="nlSuccess" style="display:none;background:rgba(109,186,122,.15);border:1px solid rgba(109,186,122,.3);border-radius:12px;padding:14px;margin-top:4px">
+                <p style="color:#6dba7a;font-weight:700;font-size:.9rem;margin-bottom:4px">✅ Berhasil Terdaftar!</p>
+                <p id="nlSuccessMsg" style="color:rgba(255,255,255,.6);font-size:.8rem;line-height:1.5;margin:0"></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Explore Indonesia. Seluruh hak cipta dilindungi.</span>
+      <div class="d-flex gap-3">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat & Ketentuan</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" title="Kembali ke atas">↑</button>
+
+<!-- DESTINATION MODAL -->
+<div class="dest-modal-overlay" id="destModal">
+  <div class="dest-modal-box" style="max-width:720px">
+    <button class="dest-modal-close" onclick="closeDestModal()">✕</button>
+
+    <!-- Image Gallery -->
+    <div style="position:relative;overflow:hidden;border-radius:20px 20px 0 0;height:300px">
+      <div id="galleryTrack" style="display:flex;height:100%;transition:transform .4s ease"></div>
+      <button onclick="galleryPrev()" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:none;font-size:1rem;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center">‹</button>
+      <button onclick="galleryNext()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:none;font-size:1rem;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center">›</button>
+      <div id="galleryDots" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;border-bottom:2px solid #f0f5f0;background:#fff">
+      <button class="modal-tab active" data-tab="overview" onclick="switchTab('overview')"> Ringkasan</button>
+      <button class="modal-tab" data-tab="highlights" onclick="switchTab('highlights')"> Highlights</button>
+      <button class="modal-tab" data-tab="itinerary" onclick="switchTab('itinerary')"> Itinerari</button>
+      <button class="modal-tab" data-tab="tips" onclick="switchTab('tips')"> Tips</button>
+    </div>
+
+    <div class="dest-modal-body">
+      <!-- Tab: Overview -->
+      <div id="tab-overview" class="tab-content">
+        <span id="modalBadge" class="dest-badge"></span>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:#1a2e1a;margin:10px 0 8px" id="modalTitle"></h2>
+        <p style="color:#556655;line-height:1.75;margin-bottom:16px" id="modalDesc"></p>
+        <p style="font-size:.85rem;color:#9aaa9a;padding:12px 16px;background:#f9fbf7;border-radius:10px;margin-bottom:20px" id="modalInfo"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="modalWa" href="#" target="_blank" class="modal-wa-btn">💬 Tanya via WhatsApp</a>
+          <a href="https://instagram.com/s.lisaaa__" target="_blank" class="modal-ig-btn">📸 @s.lisaaa__</a>
+          <button onclick="switchTab('itinerary')" style="display:inline-flex;align-items:center;gap:8px;background:#e8f4e9;color:#3a7a42;padding:12px 22px;border-radius:50px;font-weight:600;font-size:.88rem;border:none;cursor:pointer;transition:.2s">🗺️ Lihat Itinerari</button>
+        </div>
+      </div>
+
+      <!-- Tab: Highlights -->
+      <div id="tab-highlights" class="tab-content" style="display:none">
+        <h3 style="font-family:'Playfair Display',serif;color:#1a2e1a;font-size:1.3rem;margin-bottom:16px">Highlight Destinasi</h3>
+        <ul class="highlight-list" id="modalHighlights" style="gap:10px"></ul>
+        <div id="highlightDetails" style="margin-top:16px"></div>
+        <p style="font-size:.83rem;color:#9aaa9a;margin-top:8px">👆 Klik highlight untuk melihat detail</p>
+      </div>
+
+      <!-- Tab: Itinerary -->
+      <div id="tab-itinerary" class="tab-content" style="display:none">
+        <h3 style="font-family:'Playfair Display',serif;color:#1a2e1a;font-size:1.3rem;margin-bottom:4px">Rencana Perjalanan</h3>
+        <p style="font-size:.85rem;color:#9aaa9a;margin-bottom:18px">Estimasi itinerari 3 hari 2 malam — dapat disesuaikan</p>
+        <div id="modalItinerary"></div>
+        <button onclick="openPesan(event)" style="width:100%;margin-top:20px;background:#6dba7a;color:#fff;border:none;border-radius:50px;padding:12px;font-size:.92rem;font-weight:700;cursor:pointer;transition:.2s">📅 Pesan Perjalanan Ini</button>
+      </div>
+
+      <!-- Tab: Tips -->
+      <div id="tab-tips" class="tab-content" style="display:none">
+        <h3 style="font-family:'Playfair Display',serif;color:#1a2e1a;font-size:1.3rem;margin-bottom:16px">Tips & Info Penting</h3>
+        <div id="modalTips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PESAN PERJALANAN MODAL -->
+<div class="pesan-overlay" id="pesanModal">
+  <div class="pesan-box">
+    <button class="dest-modal-close" onclick="closePesan()" style="position:absolute;top:16px;right:16px">✕</button>
+    <p style="font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#6dba7a;margin-bottom:6px">Explore Indonesia</p>
+    <h3>Pesan Perjalanan</h3>
+    <p style="font-size:.88rem;color:#7a8a7a;margin-bottom:24px">Isi formulir di bawah, kami akan segera menghubungi Anda via WhatsApp.</p>
+    <label>Nama Lengkap</label>
+    <input type="text" id="pesanNama" placeholder="Nama Anda">
+    <label>Nomor WhatsApp</label>
+    <input type="tel" id="pesanWa" placeholder="cth: 08123456789">
+    <label>Destinasi Tujuan</label>
+    <select id="pesanDest">
+      <option value="">— Pilih Destinasi —</option>
+      <option value="Bali">Bali</option>
+      <option value="Raja Ampat">Raja Ampat</option>
+      <option value="Labuan Bajo / Komodo">Labuan Bajo / Komodo</option>
+      <option value="Gunung Bromo">Gunung Bromo</option>
+      <option value="Lombok">Lombok</option>
+      <option value="Yogyakarta">Yogyakarta</option>
+      <option value="Danau Toba">Danau Toba</option>
+    </select>
+    <label>Jumlah Orang</label>
+    <select id="pesanJml">
+      <option value="1-2 orang">1–2 orang</option>
+      <option value="3-5 orang">3–5 orang</option>
+      <option value="6-10 orang">6–10 orang</option>
+      <option value="lebih dari 10 orang">Lebih dari 10 orang</option>
+    </select>
+    <label>Perkiraan Tanggal Keberangkatan</label>
+    <input type="date" id="pesanTgl">
+    <label>Pesan / Permintaan Khusus</label>
+    <textarea id="pesanMsg" rows="3" placeholder="Ceritakan perjalanan impian Anda..."></textarea>
+    <button class="pesan-submit" onclick="kirimPesan()">Kirim via WhatsApp 💬</button>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ===== DESTINATION DATA (extended) =====
+var destData = {
+  bali: {
+    imgs: [
+      'https://images.unsplash.com/photo-1573790387438-4da905039392?q=80&w=1200',
+      'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=1200',
+      'https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1200',
+    ],
+    badge: '🌺 Budaya & Pantai',
+    title: 'Bali — Pulau Dewata',
+    desc: 'Bali adalah destinasi impian jutaan wisatawan dunia. Dikenal dengan sawah berundak Tegallalang, Pura Tanah Lot, Pantai Kuta, Ubud yang artistik, serta kehidupan budaya yang kaya dan spiritual. Setiap sudut Bali menawarkan pengalaman yang tak terlupakan.',
+    highlights: [
+      {icon:'🌊', label:'Pantai Kuta & Seminyak', detail:'Pantai Kuta terkenal dengan ombak surfing dan sunset memukau. Seminyak menawarkan beach club kelas dunia seperti Potato Head & La Plancha.'},
+      {icon:'🌿', label:'Sawah Tegallalang', detail:'Terasering sawah berbentuk amfiteater alami di Ubud, UNESCO biosphere reserve. Terbaik dikunjungi pagi hari sebelum pukul 09.00.'},
+      {icon:'🛕', label:'Pura Tanah Lot', detail:'Pura di atas batu karang di tepi laut, dikelilingi ombak saat air pasang. Waktu terbaik: menjelang senja untuk menikmati siluet matahari terbenam.'},
+      {icon:'🎭', label:'Tari Kecak Ubud', detail:'Pertunjukan tari api dan kecak yang memukau setiap sore di Pura Uluwatu. Diiringi paduan suara ratusan penari pria tanpa instrumen musik.'},
+      {icon:'🍜', label:'Kuliner Khas Bali', detail:'Jangan lewatkan Babi Guling, Bebek Betutu, Lawar, Sate Lilit, dan Nasi Campur Bali. Semua tersedia mulai warung lokal hingga restoran fine dining.'},
+    ],
+    info: '✈️ Penerbangan langsung tersedia dari seluruh Indonesia  •  🏨 Akomodasi mulai Rp 350.000/malam',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Bali*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Tiba & Selatan Bali', steps:[
+        {time:'13.00', title:'Check-in Hotel', desc:'Tiba di Ngurah Rai, transfer ke hotel di Seminyak atau Kuta. Istirahat dan refreshing.'},
+        {time:'15.00', title:'Pantai Seminyak', desc:'Nikmati suasana pantai, sewa sun bed, atau sekadar berjalan menyusuri pasir putih.'},
+        {time:'18.30', title:'Sunset di Tanah Lot', desc:'Saksikan matahari terbenam dengan latar Pura Tanah Lot yang ikonik.'},
+        {time:'20.00', title:'Dinner di Seminyak', desc:'Makan malam di area Eat Street Seminyak — pilihan mulai seafood lokal hingga masakan internasional.'},
+      ]},
+      {day:'Hari 2 — Ubud & Budaya', steps:[
+        {time:'07.00', title:'Sunrise Tegallalang', desc:'Kunjungi sawah terasering saat masih sepi dan cahaya pagi keemasan.'},
+        {time:'09.30', title:'Kunjungi Ubud', desc:'Jelajahi Pasar Ubud, Puri Saren, dan galeri seni. Beli oleh-oleh khas ukiran dan tenun Bali.'},
+        {time:'12.00', title:'Makan Siang Lokal', desc:'Coba Nasi Campur Bali di warung lokal legendaris sekitar Ubud.'},
+        {time:'14.00', title:'Monkey Forest & Tirta Empul', desc:'Kunjungi hutan monyet Ubud lalu lanjut ke pura air suci Tirta Empul.'},
+        {time:'18.30', title:'Tari Kecak Uluwatu', desc:'Tonton pertunjukan Kecak & Fire Dance di tepi tebing Uluwatu dengan backdrop samudra Hindia.'},
+      ]},
+      {day:'Hari 3 — Relax & Pulang', steps:[
+        {time:'09.00', title:'SPA Tradisional Bali', desc:'Manjakan diri dengan massage Bali, lulur, dan flower bath di spa lokal.'},
+        {time:'12.00', title:'Belanja Oleh-oleh', desc:'Krisna atau Joger untuk oleh-oleh khas, atau art market Sukawati untuk kerajinan.'},
+        {time:'14.00', title:'Transfer Bandara', desc:'Bersiap untuk penerbangan pulang dengan kenangan Bali yang tak terlupakan.'},
+      ]},
+    ],
+    tips: [
+      {title:'🕐 Waktu Terbaik Berkunjung', body:'April–Oktober adalah musim kemarau — cuaca cerah ideal untuk pantai dan outdoor. Hindari puncak liburan Agustus jika ingin harga lebih terjangkau.'},
+      {title:'💰 Budget Estimasi', body:'Budget backpacker mulai Rp 350.000/hari. Mid-range Rp 800.000–1.500.000/hari. Luxury di atas Rp 2.000.000/hari termasuk hotel & makan.'},
+      {title:'🛵 Transportasi', body:'Sewa motor Rp 70.000–100.000/hari untuk fleksibilitas. Grab & Gojek tersedia. Gunakan taksi Bluebird untuk jarak jauh.'},
+      {title:'📋 Aturan di Pura', body:'Wajib mengenakan sarung dan selendang saat masuk pura — biasanya disewakan gratis di pintu masuk. Wanita yang sedang haid tidak diperkenankan masuk.'},
+      {title:'💳 Pembayaran', body:'Bawa uang tunai rupiah. ATM mudah ditemukan. Beberapa restoran dan toko menerima kartu, namun warung lokal umumnya tunai saja.'},
+    ]
+  },
+  raja: {
+    imgs: [
+      'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1200',
+      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200',
+      'https://images.unsplash.com/photo-1504214208698-ea1916a2195a?q=80&w=1200',
+    ],
+    badge: '🐠 Bawah Laut',
+    title: 'Raja Ampat — Permata Papua',
+    desc: 'Raja Ampat di Papua Barat adalah surga bagi para penyelam dan pecinta alam. Dengan terumbu karang terkaya di dunia, pulau-pulau kapur yang dramatis, dan laut biru jernih, Raja Ampat adalah destinasi bucket-list yang wajib dikunjungi.',
+    highlights: [
+      {icon:'🤿', label:'Snorkeling & Diving', detail:'Raja Ampat memiliki lebih dari 600 spesies karang keras dan 1.700 spesies ikan — keanekaragaman tertinggi di planet ini. Titik diving legendaris: Cape Kri, Manta Sandy, Passage.'},
+      {icon:'🏝️', label:'Pulau Pianemo', detail:'Batu kapur menjulang dengan hutan di atas dan laguna biru di bawah. Naiki tangga kayu untuk pemandangan panorama 360° yang memukau. Ikon Raja Ampat.'},
+      {icon:'🦈', label:'Hiu Paus', detail:'Perairan Cenderawasih di dekat Raja Ampat adalah salah satu tempat terbaik di dunia untuk berenang bersama hiu paus yang jinak dan besar.'},
+      {icon:'🌅', label:'Sunset Waigeo', detail:'Saksikan matahari terbenam dari dermaga guesthouse atau perahu kayu. Langit oranye keemasan memantul di atas laut tenang — momen paling spiritual di Raja Ampat.'},
+      {icon:'🐢', label:'Penangkaran Penyu', detail:'Kunjungi Pulau Arborek atau Yenbuba untuk melihat penyu laut bertelur dan program konservasi yang dikelola warga lokal.'},
+    ],
+    info: '✈️ Via Sorong (penerbangan dari Jakarta/Makassar)  •  🏨 Homestay mulai Rp 500.000/malam',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Raja Ampat*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Tiba di Sorong & Transfer', steps:[
+        {time:'10.00', title:'Tiba di Sorong', desc:'Penerbangan ke Sorong. Istirahat singkat dan makan siang di kota.'},
+        {time:'13.00', title:'Speedboat ke Raja Ampat', desc:'Speedboat reguler atau carter dari Pelabuhan Rakyat Sorong menuju Waisai (~2 jam).'},
+        {time:'16.00', title:'Check-in Homestay', desc:'Menetap di homestay lokal di Arborek atau Yenbuba — langsung di atas laut.'},
+        {time:'18.30', title:'Snorkeling Sore', desc:'Snorkeling ringan di sekitar homestay, temukan karang dan ikan nemo di kedalaman dangkal.'},
+      ]},
+      {day:'Hari 2 — Pianemo & Diving', steps:[
+        {time:'07.00', title:'Sarapan & Berangkat', desc:'Berangkat pagi dengan boat menuju Pianemo. Perjalanan ±1.5 jam melewati selat dan pulau kapur.'},
+        {time:'09.00', title:'Pianemo Viewpoint', desc:'Naiki 300-an anak tangga kayu ke puncak — pemandangan laguna biru dari atas yang tiada duanya.'},
+        {time:'11.00', title:'Diving di Cape Kri', desc:'Salah satu spot diving terkaya di dunia. 374 spesies ikan teridentifikasi dalam satu kali selam.'},
+        {time:'16.00', title:'Kunjungi Pulau Arborek', desc:'Desa wisata bersih dengan pantai putih, tenun lokal, dan keramahan warga Papua yang tulus.'},
+      ]},
+      {day:'Hari 3 — Manta & Pulang', steps:[
+        {time:'06.30', title:'Manta Point', desc:'Spot paling ikonik untuk berenang bersama manta ray raksasa yang jinak di arus tenang.'},
+        {time:'10.00', title:'Pasir Timbul', desc:'Gundukan pasir putih yang muncul di tengah laut saat surut — foto terbaik untuk Instagram!'},
+        {time:'14.00', title:'Balik ke Sorong', desc:'Speedboat balik ke Sorong untuk penerbangan pulang.'},
+      ]},
+    ],
+    tips: [
+      {title:'🕐 Waktu Terbaik', body:'Oktober–April adalah musim terbaik. Puncak kunjungan Juli–Agustus. Hindari November–Desember karena angin kencang dan ombak besar.'},
+      {title:'💰 Budget Estimasi', body:'Raja Ampat bukan destinasi murah. Estimasi Rp 1.500.000–3.000.000/hari termasuk homestay, makan, dan boat lokal. Paket liveaboard 4D3N mulai Rp 8.000.000.'},
+      {title:'🏊 Persiapan Diving', body:'Bawa masker snorkel sendiri jika bisa. Untuk diving, sertifikasi PADI/SSI wajib. Dive center tersedia di Waisai dan beberapa resort.'},
+      {title:'📡 Konektivitas', body:'Sinyal sangat terbatas. Bawa buku, kamera, dan siap untuk digital detox yang menyenangkan. Beberapa homestay ada WiFi terbatas.'},
+      {title:'🌿 Etika Wisata', body:'Bayar retribusi konservasi Raja Ampat (Rp 1.000.000 untuk wisatawan mancanegara, Rp 250.000 untuk WNI). Jangan sentuh karang saat snorkeling/diving.'},
+    ]
+  },
+  bromo: {
+    imgs: [
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200',
+    
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200',
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200',
+    ],
+    badge: '🌋 Petualangan',
+    title: 'Gunung Bromo — Ikonik Jawa Timur',
+    desc: 'Gunung Bromo menawarkan pemandangan sunrise paling dramatis di Indonesia. Dari Penanjakan, saksikan matahari terbit di balik kawah Bromo yang berasap di tengah lautan pasir seluas 10 km². Pengalaman mistis dan tak terlupakan untuk setiap petualang.',
+    highlights: [
+      {icon:'🌄', label:'Sunrise Penanjakan', detail:'Penanjakan 1 (2.770 mdpl) adalah spot sunrise terbaik Bromo. Berangkat pukul 03.00–03.30 dari Cemoro Lawang. Kadang antri panjang, datang lebih awal saat musim liburan.'},
+      {icon:'🌋', label:'Kawah Bromo', detail:'Turun ke kawah dengan naik kuda atau jalan kaki (±45 menit). Naiki 253 anak tangga ke bibir kawah yang berasap belerang. Spektakuler namun gunakan masker.'},
+      {icon:'🏜️', label:'Lautan Pasir', detail:'Hamparan pasir vulkanik hitam seluas 10 km² yang mengelilingi Bromo. Diwarnai padang savana dan bukit Teletubbies yang hijau saat musim hujan.'},
+      {icon:'🐴', label:'Jeep & Kuda', detail:'Jeep 4WD disewa dari Cemoro Lawang untuk akses Penanjakan. Kuda sewaan tersedia di area lautan pasir untuk menuju kaki tangga kawah. Rp 100.000–150.000.'},
+      {icon:'📸', label:'Spot Foto Epic', detail:'Selain Penanjakan, coba bukit Kingkong untuk sudut lebih eksklusif, atau savana Bromo untuk foto dengan latar kawah dan pagi berkabut.'},
+    ],
+    info: '🚌 Via Malang atau Probolinggo  •  🏨 Penginapan di Cemoro Lawang mulai Rp 200.000/malam',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Gunung Bromo*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Tiba & Persiapan', steps:[
+        {time:'14.00', title:'Tiba di Malang / Probolinggo', desc:'Naik travel atau bus dari kota asal. Istirahat dan makan malam di kota transit.'},
+        {time:'20.00', title:'Berangkat ke Cemoro Lawang', desc:'Naik angkot/travel ke Cemoro Lawang (desa batas TNBTS, 2.217 mdpl). Persiapkan jaket tebal — malam hari bisa 5–8°C.'},
+        {time:'22.00', title:'Check-in & Tidur Cepat', desc:'Istirahat di penginapan. Tidur lebih awal karena harus bangun pukul 02.30!'},
+      ]},
+      {day:'Hari 2 — Sunrise & Kawah', steps:[
+        {time:'03.00', title:'Berangkat ke Penanjakan', desc:'Naik Jeep 4WD dari Cemoro Lawang menuju Penanjakan 1. Udara sangat dingin, lapisi pakaian.'},
+        {time:'05.15', title:'Sunrise Penanjakan', desc:'Tunggu di viewpoint. Matahari terbit ±05.30, menyinari kawah Bromo, Semeru, dan Batok. Momen 15 menit paling magis di Jawa.'},
+        {time:'07.00', title:'Kawah Bromo', desc:'Turun ke lautan pasir, naik kuda atau jalan kaki ke tangga kawah. Bawa masker untuk belerang.'},
+        {time:'10.00', title:'Savana & Bukit Teletubbies', desc:'Jeep lanjut ke savana hijau dan bukit Teletubbies — pemandangan kontras yang mengejutkan setelah kawah.'},
+        {time:'12.00', title:'Kembali & Makan Siang', desc:'Istirahat di Cemoro Lawang, nikmati mie rebus hangat sambil memandang kawah dari jauh.'},
+      ]},
+      {day:'Hari 3 — Sunrise ke-2 & Pulang', steps:[
+        {time:'03.30', title:'Spot Alternatif: Bukit Kingkong', desc:'Opsional — coba sudut sunrise berbeda yang lebih sepi dari Penanjakan.'},
+        {time:'08.00', title:'Sarapan & Check-out', desc:'Sarapan di warung Cemoro Lawang, kemasi barang, dan bersiap turun.'},
+        {time:'10.00', title:'Kembali ke Kota', desc:'Turun ke Probolinggo/Malang, lanjut ke tujuan berikutnya atau pulang.'},
+      ]},
+    ],
+    tips: [
+      {title:'🧊 Persiapan Dingin', body:'Suhu malam bisa turun ke 0–5°C di musim kemarau. Bawa jaket down/tebal, sarung tangan, dan kupluk. Pakaian berlapis sangat disarankan.'},
+      {title:'🕐 Waktu Terbaik', body:'April–Oktober (musim kemarau) terbaik untuk sunrise cerah. Musim hujan Nov–Maret kabut tebal, sunrise sering tertutup awan.'},
+      {title:'💰 Estimasi Biaya', body:'Tiket masuk TNBTS Rp 29.000 (weekday) / Rp 34.000 (weekend). Sewa Jeep Rp 450.000–700.000 untuk 1 paket (bisa patungan 5–6 orang).'},
+      {title:'😷 Masker Wajib', body:'Asap belerang dari kawah Bromo cukup menyengat. Bawa masker N95 atau minimal masker kain rangkap. Penderita asma sebaiknya konsultasi dokter.'},
+      {title:'📍 Rute Akses', body:'Via Malang: lebih nyaman, banyak travel wisata. Via Probolinggo: lebih cepat dari arah Surabaya. Via Pasuruan: untuk yang ingin via jalur belakang yang sepi.'},
+    ]
+  },
+  komodo: {
+    imgs: [
+      'https://images.unsplash.com/photo-1504214208698-ea1916a2195a?q=80&w=1200',
+      'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1200',
+      'https://images.unsplash.com/photo-1574263867128-a3d5c1b1decc?q=80&w=1200',
+    ],
+    badge: '🦎 Warisan UNESCO',
+    title: 'Komodo & Labuan Bajo',
+    desc: 'Taman Nasional Komodo adalah satu-satunya tempat di dunia tempat tinggal komodo, kadal terbesar di bumi. Selain bertemu komodo, Anda bisa snorkeling di perairan jernih, mendaki Pulau Padar untuk panorama menakjubkan, dan menyaksikan manta ray.',
+    highlights: [
+      {icon:'🦎', label:'Komodo & Rinca', detail:'Pulau Komodo dan Rinca adalah habitat asli komodo — kadal raksasa sepanjang 3 meter, berat 70 kg. Wajib didampingi ranger bersenjata.'},
+      {icon:'🏝️', label:'Pulau Padar', detail:'Mendaki bukit Padar memberikan pemandangan 3 teluk dengan warna air berbeda — biru, hijau, dan pink. Salah satu foto paling ikonik Indonesia.'},
+      {icon:'🐡', label:'Pink Beach', detail:'Satu dari 7 pantai berpasir merah muda di dunia! Warna unik berasal dari serpihan kerang foraminifera. Snorkeling di sini luar biasa.'},
+      {icon:'🦅', label:'Manta Point', detail:'Perairan dangkal dekat Pulau Manta Point adalah tempat mandi manta ray. Snorkeling bersama makhluk raksasa bersayap lembut yang jinak.'},
+      {icon:'🌊', label:'Snorkeling Kristal', detail:'Perairan Komodo termasuk 10 teratas dunia untuk snorkeling. Visibilitas bisa hingga 30 meter, dengan terumbu karang yang masih sangat sehat.'},
+    ],
+    info: '✈️ Bandara Komodo, Labuan Bajo  •  🚢 Paket liveaboard tersedia',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Labuan Bajo / Komodo*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Labuan Bajo & Sunset', steps:[
+        {time:'11.00', title:'Tiba di Labuan Bajo', desc:'Penerbangan ke Bandara Komodo. Check-in hotel atau guesthouse di kota.'},
+        {time:'14.00', title:'Jelajah Kota', desc:'Kunjungi Bukit Cinta atau Bukit Pramuka untuk panorama pelabuhan dan pulau-pulau.'},
+        {time:'18.00', title:'Sunset dari Kapal', desc:'Naik boat sore dari pelabuhan, sunset sambil menikmati laut Flores yang tenang.'},
+      ]},
+      {day:'Hari 2 — Komodo & Padar', steps:[
+        {time:'07.00', title:'Berangkat dengan Kapal', desc:'Kapal berangkat pagi menuju Pulau Padar — 2-3 jam perjalanan.'},
+        {time:'09.30', title:'Mendaki Pulau Padar', desc:'Hiking 30–45 menit ke puncak. Bawa air dan topi. Pemandangan dari atas: tak ada duanya.'},
+        {time:'12.00', title:'Pink Beach', desc:'Makan siang di atas kapal, lanjut snorkeling di Pink Beach yang menakjubkan.'},
+        {time:'14.30', title:'Pulau Komodo', desc:'Tracking bersama ranger bertemu komodo di habitat aslinya. Jangan mendekati tanpa panduan!'},
+        {time:'18.00', title:'Kembali ke Labuan Bajo', desc:'Sunset di atas kapal dalam perjalanan balik ke pelabuhan.'},
+      ]},
+      {day:'Hari 3 — Manta & Pulau Kecil', steps:[
+        {time:'08.00', title:'Manta Point', desc:'Snorkeling bersama manta ray di perairan dangkal yang tenang. Jangan sentuh!'},
+        {time:'11.00', title:'Pulau Kanawa / Kelor', desc:'Snorkeling di pulau kecil berpasir putih dengan terumbu karang dangkal yang kaya.'},
+        {time:'14.00', title:'Kembali & Check-out', desc:'Kembali ke kota, bersih-bersih, dan siap untuk penerbangan pulang.'},
+      ]},
+    ],
+    tips: [
+      {title:'🦎 Keamanan Komodo', body:'Selalu ikuti ranger dan jangan pernah jalan sendirian. Komodo memiliki air liur berbakteri dan kecepatan berlari 20 km/jam. Hormati jarak aman.'},
+      {title:'🕐 Waktu Terbaik', body:'April–Agustus terbaik untuk snorkeling dan diving (laut tenang). Oktober–Maret bisa gelombang tinggi dan angin kencang.'},
+      {title:'💰 Budget', body:'Liveaboard 3D2N mulai Rp 3.000.000–8.000.000/orang. Open trip dari Labuan Bajo mulai Rp 600.000/hari. Tiket TNBTS USD 15/orang.'},
+      {title:'🚢 Pilihan Kapal', body:'Open trip cocok untuk budget traveler. Private boat untuk grup atau keluarga. Liveaboard untuk pengalaman menginap di atas kapal yang premium.'},
+      {title:'🌊 Arus Laut', body:'Beberapa titik snorkeling/diving memiliki arus kuat. Ikuti instruksi guide. Tidak disarankan untuk pemula tanpa pengalaman.'},
+    ]
+  },
+  lombok: {
+    imgs: [
+      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200',
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200',
+      'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1200',
+    ],
+    badge: '🌴 Pulau & Gunung',
+    title: 'Lombok — Saudara Kembar Bali',
+    desc: 'Lombok menawarkan keindahan alam yang masih sangat alami. Dari puncak Gunung Rinjani yang megah, Pantai Senggigi, hingga Gili Trawangan yang eksotis — Lombok adalah surga bagi pecinta petualangan dan pantai tropis.',
+    highlights: [
+      {icon:'🏔️', label:'Gunung Rinjani', detail:'Rinjani (3.726 mdpl) adalah gunung berapi tertinggi kedua di Indonesia. Pendakian 3D2N melewati hutan lebat menuju danau Segara Anak yang memukau di kawah.'},
+      {icon:'🏖️', label:'Pantai Senggigi', detail:'Pantai Senggigi adalah pusat wisata Lombok dengan pantai berpasir hitam vulkanik yang eksotis, resort berbintang, dan kehidupan malam yang lebih tenang dari Bali.'},
+      {icon:'🏝️', label:'Gili Trawangan', detail:'Pulau tanpa kendaraan bermotor dengan pantai putih jernih. Snorkeling, diving, dan bersantai adalah aktivitas utama. Kehidupan malam tersedia namun tetap santai.'},
+      {icon:'🕌', label:'Desa Sade', detail:'Desa adat suku Sasak yang masih menjaga tradisi leluhur — arsitektur rumah dari tanah dan kotoran kerbau, tenun Lombok, dan tarian tradisional.'},
+      {icon:'🌊', label:'Surfing Kuta Lombok', detail:'Kuta Lombok (beda dari Kuta Bali) terkenal di kalangan surfer dunia dengan ombak konsisten dan pantai-pantai tersembunyi yang menakjubkan.'},
+    ],
+    info: '✈️ Bandara Internasional Lombok  •  🏨 Resort mulai Rp 400.000/malam',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Lombok*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Tiba & Gili', steps:[
+        {time:'10.00', title:'Tiba di Lombok', desc:'Penerbangan ke BIL. Transfer ke pelabuhan Bangsal atau Teluk Nare.'},
+        {time:'13.00', title:'Fast Boat ke Gili Trawangan', desc:'30 menit perjalanan ke Gili T. Check-in penginapan, makan siang.'},
+        {time:'15.00', title:'Snorkeling Gili', desc:'Snorkeling di sekitar 3 Gili — terumbu karang dangkal dengan banyak penyu laut.'},
+        {time:'19.00', title:'Sunset & Dinner Pinggir Pantai', desc:'Nikmati sunset dari barat Gili T dan makan malam seafood segar.'},
+      ]},
+      {day:'Hari 2 — Kuta & Selatan Lombok', steps:[
+        {time:'08.00', title:'Balik ke Lombok', desc:'Fast boat pagi balik ke mainland Lombok.'},
+        {time:'10.00', title:'Kuta Lombok', desc:'Kunjungi pantai-pantai eksotis: Tanjung Aan, Pantai Seger, Pantai Mawun — semua berjarak dekat.'},
+        {time:'14.00', title:'Bukit Merese', desc:'Hiking singkat ke bukit Merese untuk panorama 360° teluk Kuta yang menakjubkan.'},
+        {time:'18.00', title:'Balik ke Senggigi / Mataram', desc:'Check-in hotel di Senggigi, makan malam di tepi pantai.'},
+      ]},
+      {day:'Hari 3 — Budaya & Pulang', steps:[
+        {time:'09.00', title:'Desa Sade', desc:'Kunjungi desa adat Sasak, lihat proses tenun tradisional dan arsitektur unik.'},
+        {time:'11.00', title:'Pura Lingsar', desc:'Pura Hindu-Sasak yang unik — digunakan bersama oleh umat Hindu dan Muslim lokal.'},
+        {time:'14.00', title:'Belanja Tenun Lombok', desc:'Tenun Sukarara atau toko oleh-oleh di Mataram untuk tenun ikat khas Lombok.'},
+        {time:'16.00', title:'Transfer Bandara', desc:'Kembali ke BIL untuk penerbangan pulang.'},
+      ]},
+    ],
+    tips: [
+      {title:'🏄 Surfing', body:'Kuta Lombok punya spot surfing kelas dunia. Pemula bisa kursus di area Senggigi. Peak season surfing: Juni–Agustus.'},
+      {title:'🧗 Rinjani', body:'Pendakian Rinjani wajib dengan guide dan porter lokal. Fisik harus prima. Jangan mendaki sendiri — jalur cukup menantang dan panjang.'},
+      {title:'🚗 Transportasi', body:'Sewa motor atau mobil+supir untuk eksplorasi selatan Lombok. Aplikasi transportasi online belum tersedia luas di luar kota utama.'},
+      {title:'🍽️ Kuliner Wajib', body:'Ayam Taliwang (super pedas), Plecing Kangkung, Sate Rembiga, dan Nasi Balap Puyung. Semua bisa ditemukan di warung lokal dengan harga sangat terjangkau.'},
+      {title:'💰 Budget', body:'Lombok lebih terjangkau dari Bali. Penginapan Rp 200.000–400.000/malam. Makan Rp 20.000–60.000. Gili memiliki harga lebih tinggi.'},
+    ]
+  },
+  jogja: {
+    imgs: [
+      'https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=1200',
+      'https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=1200',
+      'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1200',
+    ],
+    badge: '🏛️ Budaya & Sejarah',
+    title: 'Yogyakarta — Kota Budaya',
+    desc: 'Yogyakarta adalah jantung budaya Jawa. Candi Borobudur dan Prambanan, Keraton Yogyakarta, Malioboro, dan kuliner khas seperti gudeg — semua tersaji dalam satu kota yang hangat dan penuh sejarah.',
+    highlights: [
+      {icon:'🛕', label:'Candi Borobudur', detail:'Borobudur adalah candi Buddha terbesar di dunia (abad ke-8), Warisan Dunia UNESCO. Sunrise dari candi — kebun kabut dan stupa berselimut awan — adalah pengalaman transenden.'},
+      {icon:'🏯', label:'Keraton Yogyakarta', detail:'Istana Sultan Yogyakarta yang masih ditinggali, dengan arsitektur Jawa-Eropa yang indah. Pertunjukan gamelan dan wayang kulit rutin di hari-hari tertentu.'},
+      {icon:'🛍️', label:'Malioboro', detail:'Jalan legendaris penuh pedagang batik, kerajinan perak, wayang, dan jajanan. Aktif hingga tengah malam. Mulai dari ujung Stasiun Tugu hingga Beringharjo.'},
+      {icon:'🌋', label:'Merapi Lava Tour', detail:'Jeep wisata menyusuri lava beku Merapi 2010 — melewati sisa-sisa desa, museum sisa muntahan, dan pemandangan Merapi aktif yang mendebarkan.'},
+      {icon:'🍲', label:'Gudeg & Bakpia', detail:'Gudeg (nangka muda dimasak santan kental) adalah ikon kuliner Jogja. Jangan pulang tanpa beli Bakpia Pathok sebagai oleh-oleh legendaris.'},
+    ],
+    info: '✈️ Bandara YIA atau Adi Sucipto  •  🏨 Hotel mulai Rp 150.000/malam',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Yogyakarta*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Borobudur & Prambanan', steps:[
+        {time:'05.00', title:'Sunrise Borobudur', desc:'Berangkat pagi buta untuk menikmati sunrise dari puncak Borobudur sebelum ramai pengunjung.'},
+        {time:'09.00', title:'Eksplorasi Borobudur', desc:'Jelajahi relief dan stupa candi secara menyeluruh dengan pemandu bersertikat.'},
+        {time:'13.00', title:'Prambanan', desc:'Kompleks candi Hindu terbesar di Indonesia — Trimurti: Brahma, Wisnu, Siwa. Kunjungi sore hari saat cahaya keemasan.'},
+        {time:'18.30', title:'Malioboro Malam', desc:'Makan malam di Angkringan legendaris, lalu jalan-jalan malam di Malioboro.'},
+      ]},
+      {day:'Hari 2 — Kota & Budaya', steps:[
+        {time:'09.00', title:'Keraton Yogyakarta', desc:'Tur guided di dalam kompleks keraton — lihat koleksi pusaka, gamelan, dan arsitektur kraton.'},
+        {time:'11.00', title:'Taman Sari', desc:'Istana air dan kolam pemandian Raja Yogyakarta tempo dulu — arsitektur Eropa-Jawa yang misterius.'},
+        {time:'14.00', title:'Batik & Kerajinan', desc:'Workshop batik di Kampoeng Batik Ngasem atau kunjungi galeri perak Kotagede.'},
+        {time:'19.00', title:'Wayang Kulit', desc:'Pertunjukan wayang kulit semalam suntuk di Keraton atau gedung pertunjukan di Kota.'},
+      ]},
+      {day:'Hari 3 — Merapi & Kuliner', steps:[
+        {time:'07.00', title:'Lava Tour Merapi', desc:'Jeep 4WD menyusuri situs bencana Merapi 2010 — melihat dari dekat kekuatan alam.'},
+        {time:'11.00', title:'Kaliurang', desc:'Resort alam di lereng Merapi — udara sejuk, tahu bacem, dan pemandangan Merapi dari dekat.'},
+        {time:'14.00', title:'Kuliner Khas Jogja', desc:'Gudeg Yu Djum, Sate Klathak Jejeran, Bakmi Jawa, Es Dawet Ibu Tono — selesaikan misi kuliner!'},
+        {time:'17.00', title:'Belanja & Pulang', desc:'Oleh-oleh terakhir di Beringharjo atau pusat bakpia, lalu menuju bandara/stasiun.'},
+      ]},
+    ],
+    tips: [
+      {title:'🚗 Transportasi', body:'Sewa motor sangat praktis untuk keliling kota (Rp 70.000/hari). Trans Jogja (bus kota) tersedia untuk rute utama. Grab & Gojek aktif.'},
+      {title:'🍽️ Kuliner Wajib', body:'Gudeg, Bakpia, Sate Klathak, Angkringan, Nasi Kucing, Wedang Ronde, Brongkos. Kuliner Jogja terkenal gurih dan murah meriah.'},
+      {title:'💰 Budget', body:'Jogja sangat ramah di kantong. Hotel mulai Rp 150.000, makan Rp 15.000–50.000/menu. Cocok untuk semua segmen wisatawan.'},
+      {title:'🛍️ Oleh-oleh Khas', body:'Bakpia Pathok, Yangko, kain Batik Tulis, Wayang Kulit, kerajinan perak Kotagede, dan Blangkon adalah oleh-oleh paling dicari.'},
+      {title:'📅 Event Spesial', body:'Festival Kesenian Yogyakarta (Juli), Sekaten (Maulid Nabi), dan Labuhan Merapi adalah acara budaya yang menarik untuk disaksikan.'},
+    ]
+  },
+  toba: {
+    imgs: [
+
+    'https://images.unsplash.com/photo-1573790387438-4da905039392?q=80&w=1200',
+      'https://images.unsplash.com/photo-1504214208698-ea1916a2195a?q=80&w=1200',
+      'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1200',
+    ],
+    badge: '🌊 Danau Vulkanik',
+    title: 'Danau Toba — Keajaiban Sumatera',
+    desc: 'Danau Toba adalah danau vulkanik terbesar di dunia dan salah satu destinasi paling memukau di Indonesia. Pulau Samosir di tengahnya menyimpan kekayaan budaya Batak yang autentik, dikelilingi bukit hijau dan air danau yang tenang.',
+    highlights: [
+      {icon:'🏝️', label:'Pulau Samosir', detail:'Pulau dalam danau terbesar di dunia — setara luas Singapura! Pusat budaya Batak Toba dengan desa adat, patung, dan makam leluhur raja Batak.'},
+      {icon:'⛵', label:'Naik Feri', detail:'Feri dari Parapat ke Tomok (Samosir) adalah pengalaman tersendiri — 45 menit menyeberangi danau biru yang tenang dengan bukit-bukit hijau di sekitarnya.'},
+      {icon:'🎵', label:'Musik Batak', detail:'Gondang Batak, Uning-uningan, dan lagu-lagu Batak adalah warisan budaya yang hidup. Dengarkan langsung di pertunjukan adat atau kafe di Tuk-Tuk Samosir.'},
+      {icon:'🍖', label:'Arsik & Saksang', detail:'Kuliner Batak yang khas: Arsik (ikan mas bumbu kuning), Saksang (daging dicincang dengan darah), Naniura (ikan asam mentah). Pengalaman kuliner yang autentik.'},
+      {icon:'🌄', label:'Panorama Danau', detail:'Dari Sipiso-piso, air terjun tertinggi Sumatera (120 m) dengan view danau Toba yang membentang biru — salah satu pemandangan terbaik di Indonesia.'},
+    ],
+    info: '✈️ Via Medan (Bandara Kualanamu)  •  🏨 Penginapan mulai Rp 200.000/malam',
+    waMsg: 'Halo! Saya tertarik dengan paket wisata ke *Danau Toba*. Bisa minta info lebih lanjut?',
+    itinerary: [
+      {day:'Hari 1 — Medan ke Parapat', steps:[
+        {time:'07.00', title:'Tiba di Medan', desc:'Penerbangan ke Kualanamu. Sarapan dan memulai perjalanan darat ke Parapat (±4 jam).'},
+        {time:'12.00', title:'Singgah Sipiso-piso', desc:'Air terjun Sipiso-piso dan panorama Danau Toba dari atas — foto paling menakjubkan.'},
+        {time:'15.00', title:'Tiba di Parapat', desc:'Check-in penginapan di tepi danau. Nikmati suasana sore hari Danau Toba.'},
+        {time:'18.30', title:'Sunset di Dermaga', desc:'Duduk di dermaga, menikmati pantulan matahari terbenam di permukaan danau yang tenang.'},
+      ]},
+      {day:'Hari 2 — Samosir & Budaya Batak', steps:[
+        {time:'09.00', title:'Feri ke Samosir', desc:'Naik feri dari Ajibata ke Tomok, Samosir. Perjalanan 45 menit yang menenangkan.'},
+        {time:'10.00', title:'Desa Tomok', desc:'Makam Raja Sidabutar, museum Batak, dan toko kerajinan tenun Ulos — budaya Batak yang hidup.'},
+        {time:'13.00', title:'Tuk-Tuk', desc:'Makan siang di Tuk-Tuk, pusat wisata Samosir. Coba Arsik ikan mas dan Naniura.'},
+        {time:'15.00', title:'Keliling Samosir', desc:'Sewa motor di Tuk-Tuk untuk keliling Samosir — pemandangan danau dari pulau yang memukau.'},
+        {time:'19.00', title:'Musik Batak Malam', desc:'Nikmati pertunjukan Gondang Batak di kafe atau restoran di Tuk-Tuk.'},
+      ]},
+      {day:'Hari 3 — Berastagi & Pulang', steps:[
+        {time:'09.00', title:'Balik ke Daratan', desc:'Feri pagi kembali ke Parapat.'},
+        {time:'11.00', title:'Berastagi (Opsional)', desc:'Singgah di kota dingin Berastagi, beli stroberi dan jeruk segar, lihat Gunung Sinabung dari jauh.'},
+        {time:'16.00', title:'Kembali ke Medan', desc:'Perjalanan darat kembali ke Medan untuk penerbangan pulang.'},
+      ]},
+    ],
+    tips: [
+      {title:'🌡️ Cuaca', body:'Parapat dan Samosir memiliki iklim sejuk — suhu 20–28°C. Bawa jaket ringan untuk pagi dan malam hari. Tidak sepanas kota pantai.'},
+      {title:'🚗 Akses', body:'Dari Medan: bus umum Rp 30.000–50.000 atau travel Rp 100.000–150.000. Jarak ±4 jam. Sewa mobil+supir dari Medan lebih nyaman untuk keluarga.'},
+      {title:'🎽 Ulos Batak', body:'Kain tenun Ulos adalah oleh-oleh paling bernilai dari Toba. Pilih di desa pengrajin Samosir untuk harga dan kualitas terbaik, bukan di toko pinggir jalan.'},
+      {title:'🤝 Adat Batak', body:'Orang Batak sangat ramah dan terbuka. Jangan menolak tawaran makanan atau minuman — ini bentuk penghormatan dalam budaya Batak.'},
+      {title:'💰 Budget', body:'Toba lebih terjangkau dari Bali/Lombok. Penginapan Rp 200.000–600.000, makan Rp 25.000–70.000. Sewa motor di Samosir Rp 100.000/hari.'},
+    ]
+  }
+};
+
+// ===== GALLERY =====
+var galleryIdx = 0, galleryImgs = [];
+function buildGallery(imgs){
+  galleryImgs = imgs; galleryIdx = 0;
+  var track = document.getElementById('galleryTrack');
+  var dots = document.getElementById('galleryDots');
+  track.innerHTML = imgs.map(function(src){
+    return '<img src="'+src+'" style="min-width:100%;height:300px;object-fit:cover;flex-shrink:0" alt="">';
+  }).join('');
+  dots.innerHTML = imgs.map(function(_,i){
+    return '<div onclick="goGallery('+i+')" style="width:'+(i===0?'28px':'8px')+';height:8px;border-radius:4px;background:'+(i===0?'#6dba7a':'rgba(255,255,255,.5)')+';cursor:pointer;transition:.3s" id="gdot'+i+'"></div>';
+  }).join('');
+  updateGallery();
+}
+function updateGallery(){
+  document.getElementById('galleryTrack').style.transform='translateX(-'+galleryIdx*100+'%)';
+  galleryImgs.forEach(function(_,i){
+    var d=document.getElementById('gdot'+i);
+    if(d){d.style.width=i===galleryIdx?'28px':'8px';d.style.background=i===galleryIdx?'#6dba7a':'rgba(255,255,255,.5)';}
+  });
+}
+function goGallery(n){galleryIdx=(n+galleryImgs.length)%galleryImgs.length;updateGallery();}
+function galleryPrev(){goGallery(galleryIdx-1);}
+function galleryNext(){goGallery(galleryIdx+1);}
+
+// ===== TABS =====
+function switchTab(name){
+  document.querySelectorAll('.tab-content').forEach(function(el){el.style.display='none';});
+  document.querySelectorAll('.modal-tab').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('tab-'+name).style.display='block';
+  document.querySelector('[data-tab="'+name+'"]').classList.add('active');
+}
+
+// ===== OPEN DESTINATION =====
+function openDest(key){
+  var d = destData[key]; if(!d) return;
+  buildGallery(d.imgs);
+  document.getElementById('modalBadge').textContent = d.badge;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalDesc').textContent = d.desc;
+  document.getElementById('modalInfo').textContent = d.info;
+  document.getElementById('modalWa').href = 'https://wa.me/6282346250012?text='+encodeURIComponent(d.waMsg);
+
+  // Highlights
+  var hl = d.highlights.map(function(h,i){
+    return '<li onclick="toggleHLDetail('+i+',\''+key+'\')" style="cursor:pointer;transition:.2s" id="hlItem'+i+'">'+h.icon+' '+h.label+'</li>';
+  }).join('');
+  document.getElementById('modalHighlights').innerHTML = hl;
+  document.getElementById('highlightDetails').innerHTML = '';
+
+  // Itinerary
+  var itin = d.itinerary.map(function(day){
+    var steps = day.steps.map(function(s,si){
+      return '<div class="itin-step" onclick="toggleItinStep(this)">'
+        +'<span class="itin-time">'+s.time+'</span>'
+        +'<div class="itin-text"><strong>'+s.title+'</strong><span class="itin-extra" style="display:none;margin-top:4px;font-size:.82rem;color:#7a9a7a">'+s.desc+'</span></div>'
+        +'</div>';
+    }).join('');
+    return '<div class="itin-day"><div class="itin-day-header">📅 '+day.day+'</div>'+steps+'</div>';
+  }).join('');
+  document.getElementById('modalItinerary').innerHTML = itin;
+
+  // Tips
+  var tips = d.tips.map(function(t){
+    return '<div class="tip-card"><strong>'+t.title+'</strong><p>'+t.body+'</p></div>';
+  }).join('');
+  document.getElementById('modalTips').innerHTML = tips;
+
+  switchTab('overview');
+  document.getElementById('destModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function toggleHLDetail(i, key){
+  var d = destData[key];
+  var existing = document.getElementById('hlDetail'+i);
+  if(existing){ existing.remove(); document.getElementById('hlItem'+i).style.background=''; return; }
+  document.querySelectorAll('[id^="hlDetail"]').forEach(function(el){el.remove();});
+  document.querySelectorAll('#modalHighlights li').forEach(function(el){el.style.background='';});
+  var div = document.createElement('div');
+  div.className = 'hl-detail'; div.id = 'hlDetail'+i;
+  div.innerHTML = '<strong style="font-size:.85rem;color:#1a2e1a;display:block;margin-bottom:4px">'+d.highlights[i].icon+' '+d.highlights[i].label+'</strong>'
+    +'<p style="font-size:.85rem;color:#556655;line-height:1.6;margin:0">'+d.highlights[i].detail+'</p>';
+  document.getElementById('highlightDetails').appendChild(div);
+  document.getElementById('hlItem'+i).style.background='#d4f0d8';
+}
+
+function toggleItinStep(el){
+  var extra = el.querySelector('.itin-extra');
+  if(extra.style.display==='none'){extra.style.display='block';el.classList.add('expanded');}
+  else{extra.style.display='none';el.classList.remove('expanded');}
+}
+
+function closeDestModal(){
+  document.getElementById('destModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.getElementById('destModal').addEventListener('click',function(e){if(e.target===this)closeDestModal();});
+
+// ===== PESAN MODAL =====
+function openPesan(e){ e.preventDefault(); document.getElementById('pesanModal').classList.add('show'); document.body.style.overflow='hidden'; }
+function closePesan(){ document.getElementById('pesanModal').classList.remove('show'); document.body.style.overflow=''; }
+document.getElementById('pesanModal').addEventListener('click',function(e){if(e.target===this)closePesan();});
+
+function kirimPesan(){
+  var nama = document.getElementById('pesanNama').value.trim() || 'Tamu';
+  var wa   = document.getElementById('pesanWa').value.trim() || '-';
+  var dest = document.getElementById('pesanDest').value || 'belum dipilih';
+  var jml  = document.getElementById('pesanJml').value;
+  var tgl  = document.getElementById('pesanTgl').value || 'belum ditentukan';
+  var msg  = document.getElementById('pesanMsg').value.trim() || '-';
+  var text = 'Halo Explore Indonesia! Saya ingin memesan paket wisata.\n\n'
+    +'*Nama:* '+nama+'\n'
+    +'*No WA:* '+wa+'\n'
+    +'*Destinasi:* '+dest+'\n'
+    +'*Jumlah:* '+jml+'\n'
+    +'*Tanggal:* '+tgl+'\n'
+    +'*Pesan:* '+msg;
+  window.open('https://wa.me/6282346250012?text='+encodeURIComponent(text),'_blank');
+  closePesan();
+}
+
+// ===== NEWSLETTER =====
+function daftarNewsletter(){
+  var nama = document.getElementById('nlNama').value.trim();
+  var email = document.getElementById('nlEmail').value.trim();
+  var errEl = document.getElementById('nlError');
+  errEl.style.display='none';
+
+  if(!nama){ errEl.textContent='Nama tidak boleh kosong.'; errEl.style.display='block'; return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    errEl.textContent='Masukkan alamat email yang valid.'; errEl.style.display='block'; return;
+  }
+
+  var prefs = [];
+  if(document.getElementById('nlPromo').checked) prefs.push('Promo & Diskon');
+  if(document.getElementById('nlTips').checked) prefs.push('Tips Perjalanan');
+  if(document.getElementById('nlDestBaru').checked) prefs.push('Destinasi Baru');
+
+  // Simpan ke localStorage
+  var data = {nama:nama, email:email, prefs:prefs, tanggal:new Date().toLocaleDateString('id-ID')};
+  try{ var existing=JSON.parse(localStorage.getItem('nlSubscribers')||'[]'); existing.push(data); localStorage.setItem('nlSubscribers',JSON.stringify(existing)); } catch(e){}
+
+  // Tampilkan sukses
+  document.getElementById('nlForm').style.display='none';
+  var msgEl = document.getElementById('nlSuccessMsg');
+  var prefStr = prefs.length ? prefs.join(', ') : 'semua konten';
+  msgEl.textContent = 'Hai '+nama+'! Email '+email+' berhasil didaftarkan. Anda akan menerima: '+prefStr+'.';
+  document.getElementById('nlSuccess').style.display='block';
+}
+
+// ===== SLIDER =====
+var current=0,total=3,autoPlay;
+function goSlide(n){
+  document.querySelectorAll('.slide-item').forEach(function(el){el.classList.remove('active');});
+  document.querySelectorAll('.sdot').forEach(function(el){el.classList.remove('active');});
+  current=(n+total)%total;
+  document.querySelectorAll('.slide-item')[current].classList.add('active');
+  document.querySelectorAll('.sdot')[current].classList.add('active');
+  document.getElementById('slideCounter').textContent=String(current+1).padStart(2,'0')+' / 0'+total;
+}
+function startAuto(){autoPlay=setInterval(function(){goSlide(current+1)},5500);}
+function stopAuto(){clearInterval(autoPlay);}
+document.getElementById('nextSlide').addEventListener('click',function(){stopAuto();goSlide(current+1);startAuto();});
+document.getElementById('prevSlide').addEventListener('click',function(){stopAuto();goSlide(current-1);startAuto();});
+document.querySelectorAll('.sdot').forEach(function(el){
+  el.addEventListener('click',function(){stopAuto();goSlide(parseInt(this.getAttribute('data-target')));startAuto();});
+});
+startAuto();
+
+// ===== SCROLL =====
+window.addEventListener('scroll',function(){
+  if(window.scrollY>60){document.getElementById('mainNav').classList.add('scrolled');}else{document.getElementById('mainNav').classList.remove('scrolled');}
+  if(window.scrollY>300){document.getElementById('backTop').style.display='flex';}else{document.getElementById('backTop').style.display='none';}
+  revealOnScroll();
+});
+document.getElementById('backTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+// ===== REVEAL =====
+function revealOnScroll(){
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el){
+    if(window.scrollY+window.innerHeight-80>el.getBoundingClientRect().top+window.scrollY)el.classList.add('visible');
+  });
+}
+revealOnScroll();
+
+function closeNav(){var navEl=document.getElementById('nav'); if(navEl.classList.contains('show'))navEl.classList.remove('show');}
+</script>
+</body>
+</html>
